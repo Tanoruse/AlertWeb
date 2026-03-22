@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-950 text-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@layer components {
+  /* Severity badge variants */
+  .badge-critical {
+    @apply bg-red-500/20 text-red-400 border border-red-500/40;
+  }
+  .badge-high {
+    @apply bg-orange-500/20 text-orange-400 border border-orange-500/40;
+  }
+  .badge-medium {
+    @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/40;
+  }
+
+  /* Card border accents */
+  .card-critical {
+    @apply border-red-500/30 hover:border-red-400/60;
+  }
+  .card-high {
+    @apply border-orange-500/30 hover:border-orange-400/60;
+  }
+  .card-medium {
+    @apply border-yellow-500/30 hover:border-yellow-400/60;
+  }
+
+  /* Icon bg */
+  .icon-critical {
+    @apply bg-red-500/15;
+  }
+  .icon-high {
+    @apply bg-orange-500/15;
+  }
+  .icon-medium {
+    @apply bg-yellow-500/15;
+  }
+
+  /* Button press effect */
+  .btn-press {
+    @apply active:scale-95 transition-transform duration-75;
+  }
+}
+
+/* Safe area insets for mobile */
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-slate-700 rounded-full; }
+
+/* Smooth page transitions */
+.page-enter {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
